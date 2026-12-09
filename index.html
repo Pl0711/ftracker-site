@@ -93,9 +93,9 @@
     <a class="store-btn" href="https://apps.apple.com/us/app/ftracker-race-tracker/id6834590481">Download on the App Store</a>
     <div class="note">Free · No accounts · No ads · No tracking</div>
     <div class="hero-phones">
-      <div class="phone side"><img src="assets/drivers.jpg" alt="fTracker drivers standings"></div>
-      <div class="phone main"><img src="assets/races-home.jpg" alt="fTracker races home with countdown hero"></div>
-      <div class="phone side"><img src="assets/widgets.jpg" alt="fTracker home-screen widgets"></div>
+      <div class="phone side"><img data-b64="assets/drivers.jpg.b64" alt="fTracker drivers standings"></div>
+      <div class="phone main"><img data-b64="assets/races-home.jpg.b64" alt="fTracker races home with countdown hero"></div>
+      <div class="phone side"><img data-b64="assets/widgets.jpg.b64" alt="fTracker home-screen widgets"></div>
     </div>
   </div>
 
@@ -114,7 +114,7 @@
           <li>Cancelled and rescheduled rounds badged automatically</li>
         </ul>
       </div>
-      <div class="phone"><img src="assets/races-home.jpg" alt="Race calendar with countdown"></div>
+      <div class="phone"><img data-b64="assets/races-home.jpg.b64" alt="Race calendar with countdown"></div>
     </div>
 
     <div class="feature-row flip">
@@ -128,7 +128,7 @@
           <li>Light and dark, following your phone's appearance</li>
         </ul>
       </div>
-      <div class="phone"><img src="assets/widgets.jpg" alt="fTracker home-screen widgets"></div>
+      <div class="phone"><img data-b64="assets/widgets.jpg.b64" alt="fTracker home-screen widgets"></div>
     </div>
 
     <div class="feature-row">
@@ -142,7 +142,7 @@
           <li>A title-fight card tracking who can still win it — and exactly what they need at the next race</li>
         </ul>
       </div>
-      <div class="phone"><img src="assets/constructors.jpg" alt="Constructors standings"></div>
+      <div class="phone"><img data-b64="assets/constructors.jpg.b64" alt="Constructors standings"></div>
     </div>
   </section>
 
@@ -208,5 +208,17 @@
   </footer>
 </div>
 
+<script>
+// Screenshots are stored as .b64 text (the GitHub connection used to publish
+// this site can only push text files) and decoded here at load time.
+document.querySelectorAll('img[data-b64]').forEach(function (img) {
+  fetch(img.getAttribute('data-b64')).then(function (r) { return r.text(); }).then(function (t) {
+    var bin = atob(t.replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    img.src = URL.createObjectURL(new Blob([bytes], { type: 'image/jpeg' }));
+  }).catch(function () {});
+});
+</script>
 </body>
 </html>
