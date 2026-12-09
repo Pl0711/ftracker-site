@@ -3,33 +3,210 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>fTracker — Support</title>
+<title>fTracker — Race Tracker for iPhone</title>
+<meta name="description" content="fTracker is the race weekend companion for Grand Prix fans: live timing, the title fight, every session in your timezone, standings, news and widgets. No accounts, no ads, no tracking.">
 <style>
-  body { font-family: -apple-system, system-ui, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1c1c1e; }
-  h1 { font-size: 28px; } h2 { font-size: 19px; margin-top: 28px; }
-  .muted { color: #6e6e73; }
-  @media (prefers-color-scheme: dark) { body { background: #000; color: #f2f2f7; } .muted { color: #98989f; } }
+  :root {
+    --bg: #000; --card: #1c1c1e; --card2: #2c2c2e; --text: #f2f2f7; --muted: #98989f;
+    --red: #e10600; --line: rgba(255,255,255,.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+  a { color: #ff5a4d; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  header.site { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header.site .wrap { display: flex; align-items: center; gap: 22px; height: 60px; }
+  .wordmark { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: var(--text); text-decoration: none; }
+  .wordmark span { color: var(--red); }
+  nav.main { margin-left: auto; display: flex; gap: 20px; align-items: center; font-size: 15px; }
+  nav.main a { color: var(--muted); text-decoration: none; }
+  nav.main a:hover { color: var(--text); }
+  .store-btn { display: inline-block; background: var(--text); color: #000 !important; font-weight: 600; padding: 7px 16px; border-radius: 20px; }
+  @media (max-width: 560px) { nav.main a:not(.store-btn) { display: none; } }
+
+  .hero { text-align: center; padding: 72px 0 30px; }
+  .kicker { color: var(--red); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 62px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin: 14px 0 16px; }
+  .hero p.lede { color: var(--muted); font-size: clamp(17px, 2.4vw, 21px); max-width: 640px; margin: 0 auto 28px; }
+  .hero .store-btn { font-size: 17px; padding: 12px 26px; border-radius: 26px; }
+  .hero .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .hero-phones { display: flex; justify-content: center; align-items: flex-end; gap: 26px; margin-top: 48px; }
+  .phone { border-radius: 46px; border: 9px solid #262628; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.55); background: #111; flex: none; }
+  .phone img { display: block; width: 100%; height: auto; }
+  .phone.main { width: min(300px, 62vw); }
+  .phone.side { width: min(238px, 40vw); margin-bottom: 34px; }
+  @media (max-width: 700px) { .phone.side { display: none; } }
+
+  section { padding: 64px 0 8px; }
+  h2.section-title { font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: -.02em; text-align: center; }
+  p.section-sub { color: var(--muted); text-align: center; max-width: 620px; margin: 10px auto 0; font-size: 17px; }
+
+  .feature-row { display: flex; gap: 44px; align-items: center; margin-top: 54px; }
+  .feature-row.flip { flex-direction: row-reverse; }
+  .feature-row .copy { flex: 1; }
+  .feature-row .copy .tag { color: var(--red); font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  .feature-row h3 { font-size: clamp(23px, 3vw, 30px); font-weight: 750; letter-spacing: -.01em; margin: 8px 0 10px; }
+  .feature-row p { color: var(--muted); font-size: 16.5px; }
+  .feature-row ul { color: var(--muted); font-size: 16.5px; margin: 12px 0 0 20px; }
+  .feature-row li { margin: 5px 0; }
+  .feature-row li::marker { color: var(--red); }
+  .feature-row .phone { width: min(262px, 58vw); margin: 0 auto; }
+  @media (max-width: 760px) { .feature-row, .feature-row.flip { flex-direction: column; gap: 26px; } }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .card h4 { font-size: 17.5px; font-weight: 700; margin-bottom: 7px; }
+  .card p { color: var(--muted); font-size: 15px; }
+
+  .band { margin-top: 70px; background: linear-gradient(135deg, #2b0603, #160404 55%, #000); border: 1px solid var(--line); border-radius: 24px; padding: 42px 30px; text-align: center; }
+  .band h2 { font-size: clamp(24px, 3.6vw, 34px); font-weight: 800; letter-spacing: -.02em; }
+  .band p { color: var(--muted); margin: 10px auto 24px; max-width: 560px; }
+
+  footer.site { margin-top: 80px; border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--muted); font-size: 14px; }
+  footer.site .cols { display: flex; flex-wrap: wrap; gap: 14px 44px; justify-content: space-between; }
+  footer.site a { color: var(--muted); }
+  footer.site .fine { margin-top: 22px; font-size: 12.5px; line-height: 1.6; }
 </style>
 </head>
 <body>
-<h1>fTracker — Support</h1>
-<p>fTracker is the race weekend companion for Grand Prix fans: the full season calendar with every session converted to your local time, live countdowns, circuit outlines, race-day weather, standings, headlines, and home-screen widgets.</p>
 
-<h2>Contact</h2>
-<p>Questions, bug reports, or feedback: <a href="mailto:p1orellana@outlook.com">p1orellana@outlook.com</a></p>
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="./">f<span>Tracker</span></a>
+    <nav class="main">
+      <a href="#features">Features</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="store-btn" href="https://apps.apple.com/us/app/ftracker-race-tracker/id6834590481">Get the app</a>
+    </nav>
+  </div>
+</header>
 
-<h2>Common questions</h2>
-<p><strong>Why are the times different from the official site?</strong><br>
-fTracker shows every session in your device's timezone by default, so they will differ from track-local listings. Tap a race to see track-local time.</p>
-<p><strong>Where does the data come from?</strong><br>
-Race schedules, results and standings come from the Jolpica API; weather from Apple Weather (WeatherKit) with Open-Meteo as a fallback; news headlines from the RSS feeds of Formula1.com, the FIA, ESPN and Motorsport.com.</p>
-<p><strong>A race was cancelled or moved — will the app update?</strong><br>
-Yes. The app re-checks the official schedule on every refresh. Cancelled rounds stay listed with a CANCELLED badge, and moved rounds show their new dates and times with a RESCHEDULED badge.</p>
-<p><strong>Does fTracker collect my data?</strong><br>
-No. No accounts, no analytics, no ads, no tracking. See the <a href="privacy.html">Privacy Policy</a>.</p>
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">Race Tracker for iPhone</div>
+    <h1>Every race weekend,<br>in your pocket.</h1>
+    <p class="lede">The full Grand Prix calendar with every session in your timezone, live timing, the championship story as it unfolds, standings, headlines and home-screen widgets.</p>
+    <a class="store-btn" href="https://apps.apple.com/us/app/ftracker-race-tracker/id6834590481">Download on the App Store</a>
+    <div class="note">Free · No accounts · No ads · No tracking</div>
+    <div class="hero-phones">
+      <div class="phone side"><img src="assets/drivers.jpg" alt="fTracker drivers standings"></div>
+      <div class="phone main"><img src="assets/races-home.jpg" alt="fTracker races home with countdown hero"></div>
+      <div class="phone side"><img src="assets/widgets.jpg" alt="fTracker home-screen widgets"></div>
+    </div>
+  </div>
 
-<h2>About</h2>
-<p class="muted">fTracker is an unofficial fan app. It is not affiliated with, endorsed by, or associated with Formula 1, the FIA, or any team or driver. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.</p>
-<p class="muted">© 2026 Pablo Orellana</p>
+  <section id="features">
+    <h2 class="section-title">Built for the whole weekend</h2>
+    <p class="section-sub">From the first practice session to the chequered flag — and everything the championship does in between.</p>
+
+    <div class="feature-row">
+      <div class="copy">
+        <div class="tag">Calendar &amp; Countdown</div>
+        <h3>Never miss a session</h3>
+        <p>Every round of the season with practice, qualifying, sprint and race sessions converted to your timezone — plus track-local times on each race page.</p>
+        <ul>
+          <li>Countdown hero to the next race, with a daily Did You Know fact</li>
+          <li>Circuit outlines, race-day weather and session-by-session schedules</li>
+          <li>Cancelled and rescheduled rounds badged automatically</li>
+        </ul>
+      </div>
+      <div class="phone"><img src="assets/races-home.jpg" alt="Race calendar with countdown"></div>
+    </div>
+
+    <div class="feature-row flip">
+      <div class="copy">
+        <div class="tag">Widgets</div>
+        <h3>The next race, on your home screen</h3>
+        <p>Countdown widgets in three sizes, styled after the app's hero — big race name, countdown tiles and the circuit outline on the large widget.</p>
+        <ul>
+          <li>Favourite-driver widget with a full-grid picker</li>
+          <li>Widgets adopt published session times automatically</li>
+          <li>Light and dark, following your phone's appearance</li>
+        </ul>
+      </div>
+      <div class="phone"><img src="assets/widgets.jpg" alt="fTracker home-screen widgets"></div>
+    </div>
+
+    <div class="feature-row">
+      <div class="copy">
+        <div class="tag">Drivers &amp; Constructors</div>
+        <h3>Standings with the full picture</h3>
+        <p>Live championship tables, recent form, and the record books — who has the most wins, poles, podiums and fastest laps, updated as the season moves.</p>
+        <ul>
+          <li>Podiums with champion and title-leader markers</li>
+          <li>Last-five-races form for every driver and team</li>
+          <li>A title-fight card tracking who can still win it — and exactly what they need at the next race</li>
+        </ul>
+      </div>
+      <div class="phone"><img src="assets/constructors.jpg" alt="Constructors standings"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">And everything around it</h2>
+    <div class="grid">
+      <div class="card">
+        <h4>Live timing</h4>
+        <p>Follow sessions live with the timing tower, fastest sectors and laps, speed traps, weather, team radio and per-driver telemetry — speed, throttle, brake, gear and RPM. Powered by OpenF1 with your own login.</p>
+      </div>
+      <div class="card">
+        <h4>Recorded timing</h4>
+        <p>Missed a session? Every past weekend keeps its full final timing — tower, race control log and telemetry — ready to replay from the race page.</p>
+      </div>
+      <div class="card">
+        <h4>News river</h4>
+        <p>Nine Formula 1 sources in one time-ordered feed — Formula1.com, the FIA, ESPN, Motorsport, BBC, Sky, RaceFans, Autosport and Crash — with the same story grouped instead of repeated.</p>
+      </div>
+      <div class="card">
+        <h4>Session notifications</h4>
+        <p>Optional alerts before sessions start, and a results summary when they end — podiums, fastest lap and the championship picture, delivered quietly in the background.</p>
+      </div>
+      <div class="card">
+        <h4>Widgets</h4>
+        <p>Countdown widgets in three sizes with the circuit outline, plus a favourite-driver widget. They follow your phone's light or dark appearance.</p>
+      </div>
+      <div class="card">
+        <h4>Seasons that roll over</h4>
+        <p>The app moves to the new season automatically when the year turns and keeps past seasons behind the picker — 2026 and the 2027 calendar are already in.</p>
+      </div>
+      <div class="card">
+        <h4>Your units, your theme</h4>
+        <p>Metric or imperial for live data, light or dark appearance, and a favourite driver whose results the app surfaces first — including in the widgets.</p>
+      </div>
+      <div class="card">
+        <h4>Data you can trust</h4>
+        <p>Schedules, results and standings from the Jolpica API, live and recorded timing from OpenF1, weather from Apple Weather with Open-Meteo as fallback.</p>
+      </div>
+      <div class="card">
+        <h4>Private by design</h4>
+        <p>No accounts, no analytics, no ads, no tracking. Your OpenF1 login — if you use one — lives only in your iPhone's Keychain. See the <a href="privacy.html">privacy policy</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <h2>Lights out, wherever you are.</h2>
+    <p>fTracker is a free, unofficial fan app made by one developer who watches every session. If it earns a place on your home screen, a rating on the App Store helps other fans find it.</p>
+    <a class="store-btn" href="https://apps.apple.com/us/app/ftracker-race-tracker/id6834590481" style="background:var(--text);color:#000;font-weight:600;padding:12px 26px;border-radius:26px;text-decoration:none;">Download on the App Store</a>
+  </div>
+
+  <footer class="site">
+    <div class="cols">
+      <div>
+        <strong style="color:var(--text)">fTracker</strong><br>
+        Questions or feedback: <a href="mailto:p1orellana@outlook.com">p1orellana@outlook.com</a>
+      </div>
+      <div>
+        <a href="support.html">Support &amp; FAQ</a> · <a href="privacy.html">Privacy Policy</a> · <a href="https://apps.apple.com/us/app/ftracker-race-tracker/id6834590481">App Store</a>
+      </div>
+    </div>
+    <p class="fine">fTracker is an unofficial fan app. It is not affiliated with, endorsed by, or associated with Formula 1, the FIA, or any team or driver. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.<br>© 2026 Pablo Orellana</p>
+  </footer>
+</div>
+
 </body>
 </html>
